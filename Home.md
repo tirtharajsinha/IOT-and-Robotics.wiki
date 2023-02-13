@@ -1,7 +1,7 @@
 # Arduino & ESP Guide with Codes + Circuit Digram
 **All of my Arduino & ESP projects**
 
-<img src="banner.jpg" alt="">
+<img src="[banner.jpg](https://github.com/tirtharajsinha/arduino/raw/main/banner.jpg)" alt="">
 
 ## IOT Boards
 - Arduino AVR boards
