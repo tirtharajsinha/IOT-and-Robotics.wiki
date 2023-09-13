@@ -1,29 +1,56 @@
-# Arduino & ESP Guide with Codes + Circuit Digram
+# IoT & Robotics projects with Codes + Circuit Digram
 
-<img src="https://github.com/tirtharajsinha/arduino/raw/main/banner.jpg" alt="">
+<img src="banner.jpg" alt="">
 
-## Microcontroller IOT Boards
+## Popular Types of Microcontroller Series and examples
 
-- [Arduino boards](https://en.wikipedia.org/wiki/List_of_Arduino_boards_and_compatible_systems) (UNO,MEGA,NANO,LEONARDO etc)
-- ESP8266 nodeMCU (Arduino + Micropython)
-- ESP32 DevKit(Arduino + Micropython)
+| Name                    | Example                                 |
+| ----------------------- | --------------------------------------- |
+| AVRSeries               | Atmega328p, Atmega 2560                 |
+| RENESAS Microcontroller | RA4M1                                   |
+| Espressif Chips         | ESP8266, ESP-wroom-32, ESP32S3          |
+| RP2040                  | RPi Pico W                              |
+| STM Microcontroller     | STM32F4011CCU, STM8S103F3,STM32F103C8T6 |
+| INTEL Microcontroller   | Intel 8051                              |
+| NXP                     | NXP iMXRT1062                           |
+| NRf                     | nRF52832                                |
+| PIC Family              | PIC16F877A                              |
 
-## Minimal Component Requirements
+## Popular Development Boards and SBC
 
-- One of the above board(Recommended : Arduino UNO)
-- _USB type A_ to _USB type B_ connector for arduino
-- led(Red,green,blue)
+| Name                      | SOC name                | Tested |
+| ------------------------- | ----------------------- | ------ |
+| Arduino UNO R3            | Atmega328p              | Yes    |
+| Arduino UNO R4 Minima     | RA4M1                   | No     |
+| Arduino UNO R4 Wifi       | RA4M1+ESP32S3           | No     |
+| Arduino Nano Every        | Atmega328p(SMD version) | Yes    |
+| Arduino Mega 2650         | Atmega2560              | No     |
+| Nodemcu ESP8266 Devkit V3 | ESP8266-12              | Yes    |
+| DoIt esp32 devkit-V1      | ESP-Wroom-32            | Yes    |
+| ESP32 C3 DevkitC-1        | ESP32-C3-N4R2           | No     |
+| ESP32 S2 DevkitC-1        | ESP32-S2-Solo-N4        | Yes    |
+| ESP32 S3 DevkitC-1        | ESP32-S3-N8R8           | Yes    |
+| ESP32-S3-Pico             | ESP32-S3-R2             | Yes    |
+| ESP32 C6 DevkitC-1        | ESP32-S6-N8R8           | No     |
+| Raspberry Pi Pico         | RP2040                  | Yes    |
+| Raspberry Pi 4B           | Broadcom BCM2711        | Yes    |
+| Blackpil STM32            | STM32F401CCU6           | No     |
+
+### Minimal Component Requirements
+
+- One of the above board(Atleast : Arduino UNO R3)
+- _USB type A_ to _USB type B_ Connector Vable
+- _USB type A_ to _Micro USB_ Connector Cable
+- led(Red,green,blue,RGB)
 - jumpers(MtoM and MtoF)
 - breadboard
 - Register(220ohm,1Kohm,10Kohm)
 - capacitor(220 microfarad,47 microfarad)
-- Buzzer
-- 8mm common anode RGB led
-- Potentiometer
+- Some sensors(DHT11, HC-SR04)
 
-## Sensors and Modules(Required : based on project)
+### Sensors and Modules(Required : based on project)
 
-### Sensors
+#### Sensors
 
 - HC-SR04 Ultrasonic distance sensor\*
 - DHT11 temparature and humidity sensor\*
@@ -33,32 +60,38 @@
 - LM393 Sound Detection Module
 - IR receiver + Remote
 
-### Wireless Modules
+#### Wireless/Communication Modules
 
 - ESP-01 ESP8266 Serial WIFI Module
 - HC-05 Bluetooth Module
+- Ublox Neo-6M GPS Receiver Module
 
-### Displays
+#### Displays and LED MOdule
 
-- 16x2 LCD
+- 16x2 LCD Display
 - Single digit _7 segment_ display
 - 0.96inch OLED I2C display
+- Color LCD SPI Display
+- WS2812 RGB LED MATRIX/RING
+- MAX7219 LED Dot Matrix Display
+- I2C 8x16 RGB LED Matrix Panel
 
-### Motors
+#### Motors
 
 - 12V 200 RPM DC Motor
 - 28BYJ-48 Unipolar Stepper Motor
 - SG90 Servo Motor (180° Rotation)
 
-#### Motor Drivers
+#### Motor Drivers and Shields
 
+- L293D IC
 - L293D Motor Driver Shield(Arduino UNO/Mega)
 - L293D Motor Driver Board for ESP8266 NodeMcu 12E
 - L298N motor driver module
 - ULN2003 Stepper Motor Driver
 - A4988 driver Stepper Motor Driver
 
-### Others
+#### Others
 
 - 2N2222 transistor
 - 2/4 - channel 5V relay module
@@ -67,14 +100,18 @@
 
 - [Arduino IDE(Latest version)](https://www.arduino.cc/en/software)
 - [Arduino IDE(v1.8.3 if you have arduino nano)](https://downloads.arduino.cc/arduino-1.8.3-windows.exe)
-- [Pycrarm(If micropython is used)](https://www.jetbrains.com/pycharm/)
+- [Thonny(If micropython/circuitpython is used)](https://thonny.org/)
+- [Platform IO](https://platformio.org/)
+- [ESP-IDF](https://docs.espressif.com/projects/esp-idf/en/latest/esp32/)
 
 ## How to get started
 
-### Install the Arduino IDE & Clone this repository
+#### Installation of IDEs and Clone repo.
+
+**_Install the Arduino IDE & Clone this repository_**
 
 ```
-git clone git@github.com:tirtharajsinha/arduino.git
+git clone https://github.com/tirtharajsinha/IOT-and-Robotics.git
 ```
 
 1. Connect the arduino board via USB.
@@ -85,11 +122,11 @@ git clone git@github.com:tirtharajsinha/arduino.git
 6. Open the arduino ide and validate and upload the script.
 7. If you see led lights up and down periodically then you are good to go. othewise contact a experienced friend. if you friend refuses then your are fucked up, go search on youtube.
 
-### Upstream the repository
+#### Upstream the repository
 
 ```
 git reset --hard origin/main
-git remote add upstream https://github.com/tirtharajsinha/arduino.git
+git remote add upstream https://github.com/tirtharajsinha/IOT-and-Robotics.git
 git fetch upstream
 git checkout main
 git merge upstream/main
@@ -97,7 +134,7 @@ git merge upstream/main
 
 If anytime you think you messed up with the original repo code then you can consider reset the rerository.
 
-## Reset repository
+#### Reset repository
 
 ```
 git reset --hard origin/main
@@ -116,7 +153,7 @@ git reset --hard origin/main
 
 ## Diffrent type arduino boards
 
-### Classic family
+#### Classic family
 
 1. Arduino UNO R3
 2. Arduino Mega 2560 Rev3
@@ -127,7 +164,7 @@ git reset --hard origin/main
 7. Arduino Zero
 8. Arduino UNO WiFi Rev2
 
-### Nano family
+#### Nano family
 
 1. Arduino Nano 33 IoT
 2. Arduino Nano RP2040 Connect
@@ -136,7 +173,7 @@ git reset --hard origin/main
 5. Arduino Nano Every
 6. Arduino Nano
 
-### MKR family
+#### MKR family
 
 1. Arduino MKR 1000 WiFi
 2. Arduino MKR WiFi 1010
@@ -148,7 +185,7 @@ git reset --hard origin/main
 8. Arduino MKR Vidor 4000
 9. Arduino MKR Zero
 
-### Portena family(Arduino Pro)
+#### Portena family(Arduino Pro)
 
 1. Portena H7
 2. Portena X8
@@ -156,37 +193,109 @@ git reset --hard origin/main
 
 ## ESP based boards
 
-1. ### esp8266
+As ESP based borads are also available from third-party manufactures like adafruit,unexpectedmaker,wemos,waveshare etc. so listing all boards is almost impossible. This [Page](https://www.espressif.com/en/products/modules) lists all esp official espressif products.
 
-   - Start Arduino and open Preferences window.
+#### Here we are only listing the popular ESP32 SOC series.
 
-   - Enter https://arduino.esp8266.com/stable/package_esp8266com_index.json into Additional Board Manager URLs field. You can add multiple URLs, separating them with commas.
+1. ESP8266
+2. ESP32
+3. ESP32 H2
+4. ESP32 C3
+5. ESP32 C6
+6. ESP32 S2
+7. ESP32 S3
 
-   - Open Boards Manager from Tools > Board menu and find esp8266 platform.
+### Development Environment and Languages for ESP boards
 
-   - Select the version you need from a drop-down box.
+> ESP32 supports multiple development Environment and Languages
 
-   - Click install button.
+- Arduino IDE (C++)
+- ESP-IDF (C and C++)
+- PlatformIO (C)
+- Thonny (MicroPython,CircuitPython)
+- nanoFramework(C#)
 
-   - Don’t forget to select your ESP8266 board from Tools > Board menu after installation.
+### Raspberry Pi 2040 Based Boards
 
-<hr>
+1. Raspberry Pi Pico /W.
+2. Adafruit Feather RP2040.
+3. Arduino Nano 2040 Connect.
+4. Cytron Maker Pi Pico.
+5. Adafruit QT Py RP2040.
+6. Seeed XIAO RP2040.
+7. Pimoroni Tufty 2040.
+8. Pimoroni Keybow 2040.
+9. Sparkfun Pro Micro.
+10. ... etc.
 
-2. ### esp32
+### Development Environment and Languages for RP2040 based bords
 
-   - Start Arduino and open Preferences window.
+> RP2040 based board supports multiple development Environment and Languages
 
-   - Enter https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json into Additional Board Manager URLs field. You can add multiple URLs, separating them with commas.
+- Arduino IDE (C++)
+- PlatformIO (C)
+- MicroPython,CircuitPython
+- RPi C/C++ SDK
 
-   - Open Boards Manager from Tools > Board menu and find esp32 platform.
+# Setup of Development Environmnts
 
-   - Select the version you need from a drop-down box.
+## Arduino IDE Setup for Boards
 
-   - Click install button.
+### Arduino boards
 
-   - Don’t forget to select your ESP32 board from Tools > Board menu after installation.
+These board has arduino IDE Support by default.
 
-## Additional Libraries for esp8266/esp32
+- Start Arduino IDE
+- Plug your board
+- Select your board(like: Arduino Uno R3, Arduino Mega, Arduino Nano etc.)
+- Select Port (like COM3[for windows], dev/tty0[for linux/OS X] etc.)
+- Write Code > Compile code (Tick icon) > Upload Code to board (Upper arrow icon)
+
+### ESP Boards
+
+- Start Arduino and open Preferences window.
+
+- for your specific boards use below url to install boards manager
+
+```
+ESP8266
+https://arduino.esp8266.com/stable/package_esp8266com_index.json
+
+ESP32/ESP32 H/S/C
+https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json
+```
+
+Put these url into Additional Board Manager URLs field. You can add multiple URLs, separating them with commas.
+
+- Open Boards Manager from Tools > Board menu and find esp8266/esp32 platform.
+
+- Select the version you need from a drop-down box.
+
+- Click install button.
+
+- Don’t forget to select your esp board from Tools > Board menu after installation.
+
+#### Upload program to esp boards
+
+- for **Esp32/esp8266/C3**
+
+  - after initiate upload press and hold the `BOOT` button after upload done unpress boot button
+
+- For **Esp32 S2/S3/C6 <u>[ Boards with 1 usb port on board ]</u>**
+
+  - after initiate upload press and hold the `BOOT` button after upload done unpress boot button
+
+- For **Esp32 S2/S3/C6 <u>[ Boards with 2 usb port on board ]</u>**
+
+  - #### <u>First Way</u> - Connect board to USB to UART bridge (usb port with UART label) [Recommended WAY]
+
+    Before upload Go to `TOOLS` then `USB CDC on BOOT > Disable`, `update the UPLOAD MODE > UART`. Now hit Upload.
+
+  - #### <u>Second Way</u> - Connect board to USB (usb port with USB label)
+    Before upload Go to `TOOLS` then `USB CDC on BOOT > Enable`, `update the UPLOAD MODE > Intarnal USB`. Now hit Upload.
+    > For First time if it does not get recognised by windows(Which you can check by device manager) press and hold **_BOOT_** button and click **_RESET_** button now unpress the **_BOOT_** button. Now follow the above steps.
+
+#### Additional/Importent Arduino Libraries for esp8266/esp32
 
 1. esp8266 by ESP8266 Community
 2. ESP32 by Espressif Systems
@@ -194,9 +303,15 @@ git reset --hard origin/main
 4. [ESPAsyncTCP for esp8266](https://github.com/me-no-dev/ESPAsyncTCP)
 5. [AsyncTCP for esp32](https://github.com/me-no-dev/AsyncTCP)
 
-## Micropython(Some selected boards are supported)
+### Raspberry Pi Pico /W
 
-### Common boards that supported by micropython
+Follow [this tutorial](https://www.tomshardware.com/how-to/program-raspberry-pi-pico-with-arduino-ide) to set up arduino ide with RPi Pico boards.
+
+[Arduino Core](https://github.com/earlephilhower/arduino-pico) for RP2040 based boards.
+
+## Micropython(Some selected boards are supported) setup
+
+#### Common boards that supported by micropython
 
 1. all esp based boards.
 2. Arduino nano RP2040 connect and Arduino Nano 33 BLE Sense
@@ -206,61 +321,162 @@ git reset --hard origin/main
 6. BBC micro:bit v1
 7. Adafruit Feather series
 
-### Firmware and IDE Installation
+### Micropython libraries:
 
-- First read micropython [docs](https://micropython.org/download/) to check if your micropython support your board.
+Find needed packages from [awesome-micropython.com](https://awesome-micropython.com/)
 
-- Here booting micropython is only tested on esp boards so if you have diffrent board then try to search it online.
+Follow [This Guide](https://docs.micropython.org/en/latest/reference/packages.html) to install a micropython package.
 
-- Download the micropython firmware file :
+### IDE Installation
+
+- Now you need a IDE. I prefer **_thonny_** for this as it has REPL terminal For Installation guide follow this [blog form Adafruit](https://learn.adafruit.com/circuitpython-libraries-on-micropython-using-the-raspberry-pi-pico/thonny-setup).
+
+### Firmware Installation to target board
+
+First read micropython [docs](https://micropython.org/download/) to check if your micropython support your board. If your board is supported you can go ahead.
+
+- [Easy method] Connect board to computer via USB > Open thonny > tools > options > interpreter > select Micropython > install or update Micropython.
+
+- [Other Method] Download the micropython firmware file :
 
   1. [esp32](https://micropython.org/download/esp32/)
   2. [esp8266](https://micropython.org/download/esp8266/)
   3. For others you can find [here](https://micropython.org/download/)
 
-- Install the flash tool for esp boards :
+  - Install the flash tool for esp boards :
+
+    ```
+    pip install esptool
+    ```
+
+    or
+
+    ```
+    pip3 install esptool
+    ```
+
+    verify installation with `esptool --help` command.
+
+  - Connect the esp board wit your computer and get the port number. It should be like `COM5 or /dev/ttyUSB0`
+
+  - Now open cmd where you downloaded the firmware/bin file.
+  - Run the following commands : <br>
+    **Notice** : After entering the command before pressing `Enter` press the boot button in your esp board and press enter in your keyboard don't unpress until command executes.<br>
+    **Erase previous firmware**
+    ```
+    esptool --port <PORT_NO> erase_flash
+    ```
+    **Install micropython firmware**
+    ```
+    esptool --port <PORT_NO> --baud 460800 write_flash --flash_size=detect 0 <FIRMWARE.bin>
+    ```
+
+  #### Clear Flash
+
+  To remove and get back to Arduino IDE, Run the following command :
 
   ```
-  pip install esptool
+  esptool.py --port <PORT_NO> erase_flash
   ```
 
-  or
+### Use circuitpython libraries through micropython
 
-  ```
-  pip3 install esptool
-  ```
+First find your device is supported or not [here](https://circuitpython.org/blinka)
 
-  verify installation with `esptool --help` command.
+Read installation docs [Docs from adafruit](https://cdn-learn.adafruit.com/downloads/pdf/circuitpython-libraries-on-micropython-using-the-raspberry-pi-pico.pdf)
 
-- Connect the esp board wit your computer and get the port number. It should be like `COM5 or /dev/ttyUSB0`
+## CircuitPython(Some selected boards are supported)
 
-- Now open cmd where you downloaded the firmware/bin file.
-- Run the following commands : <br>
-  **Notice** : After entering the command before pressing `Enter` press the boot button in your esp board and press enter in your keyboard don't unpress until command executes.<br>
-  **Erase previous firmware**
-  ```
-  esptool --port <PORT_NO> erase_flash
-  ```
-  **Install micropython firmware**
-  ```
-  esptool --port <PORT_NO> --baud 460800 write_flash --flash_size=detect 0 <FIRMWARE.bin>
-  ```
-- Now you need a IDE. I prefer pycharm for this. For Installation guide follow this [blog form pycharm](https://blog.jetbrains.com/pycharm/2018/01/micropython-plugin-for-pycharm/).
+- Find the [CircuitPython Docs](https://docs.circuitpython.org/en/latest/README.html)
 
-- To remove and get back to Arduino IDE, Run the following command :
-  ```
-  esptool --port <PORT_NO> erase_flash
-  ```
+- First search you board [here](https://circuitpython.org/downloads) to check if your CircuitPython support your board.
 
-## Setup Processing
+### Circuitpython libraries and frameworks
 
-> Processing is free, open source software based on Java. It was designed for the visual arts community for creating drawings, animations, and interactive programs. Download the latest version of Processing from [Processing.org](https://Processing.org). Select the right file according to your operating system. Processing is available for Linux, Mac OS X, and Windows. Extract all the files and click the Processing icon inside the folder to open it. The Processing IDE interface is very simple. The play icon in the toolbar allows you to compile and run the program and the stop icon will stop the program. In the bottom of the IDE there is a message area that, when you compile your program, gives you information about errors if any.
+CircuitPython libraries are written in Python. They provide additional functionality and support external devices, beyond what is in CircuitPython itself.After connect your board to your computers usb you should see a drive named _CIRCUITPY_. Libraries are stored on your CIRCUITPY drive in a folder called lib.
 
-`It can visualize data receied through serial connection.`
+#### Automatic Installation using CircUp
 
-- Notice: Don't use any serial monitor when processing script is running. Two program can't access the serial port at same time.
+1. Install python 3.5 or later in your laptop or desktop.
+2. Open Terminal and create a virtiual environment with
 
-In Some Projects `processing` has been used. Like : [Radar](https://github.com/tirtharajsinha/arduino/tree/main/rader)
+```
+pip install virtualenv
+virtualenv venv
+./venv/Scripts/activate
+```
+
+3. Open Terminal and run
+
+```
+pip install circup
+```
+
+4. Connect your board.
+5. run `circup --help` to know all the command.
+6. To know more visit [Official Docs](https://github.com/adafruit/circup).
+
+#### Manual Installation
+
+1. You can get the circuitpython essential bundle and The Community Bundle [from here.](https://circuitpython.org/libraries)
+2. Extract the bundle.
+3. Go to `/lib` and copy the required packages(ie. neopixel.mpy)
+4. Connect the circuitpython device with your computer. You should see a new drive named `CIRCUITPY`.
+5. Paste the copied packages inside `/lib` directory of `CIRCUITPY` drive.
+6. You can also get [Indevidual packages from here](https://learn.adafruit.com/circuitpython-essentials/circuitpython-libraries)
+
+### IDE/Text Editor Installation
+
+- Now you need a IDE. I prefer **_thonny_** for this as it has REPL terminal For Installation guide follow this [blog form Adafruit](https://learn.adafruit.com/circuitpython-libraries-on-micropython-using-the-raspberry-pi-pico/thonny-setup).
+- For just minor editing you can use **_VS Code_**.
+
+### Firmware Installation
+
+In this case every board have diffrent method to install circuitpython. follow boards specific method in adafruit site.
+
+- Download the circuitpython _BOOTLOADER ZIP_ and .uf2 file [here.](https://circuitpython.org/downloads)
+
+- `[Recommended Method]` follow the Install, Repair, or Update UF2 Bootloader instruction in Adafruit site.
+
+- `[Other Method]` Connect board to computer via USB > Open thonny > tools > options > interpreter > select CircuitPython > install or update CircuitPython.
+
+- ESP32 S/C/H : For reference Follow this [Youtube Video](https://www.youtube.com/watch?v=RYkwgs5rXBM).
+
+- Raspberry Pi Pico with [CircuitPython](https://learn.adafruit.com/getting-started-with-raspberry-pi-pico-circuitpython/circuitpython)
+
+#### Flash Resetting UF2
+
+If your Pico ever gets into a really weird state and doesn't even show up as a disk drive when installing CircuitPython, try installing this [flash_nuke.uf2](https://cdn-learn.adafruit.com/assets/assets/000/099/419/original/flash_nuke.uf2?1613329170) which will do a 'deep clean' on your Flash Memory. You will lose all the files on the board, but at least you'll be able to revive it! After nuking, re-install CircuitPython.
+
+## ESP-IDF
+
+Follow this official instruction for installing [ESP-IDF](https://github.com/espressif/vscode-esp-idf-extension/blob/master/docs/tutorial/install.md) in VS Code.
+
+Follow this [Youtube tutorial](https://www.youtube.com/watch?v=XDDcS7HQNlI) for more precise instruction.
+
+## PlatformIO
+
+[Get started](https://docs.platformio.org/en/latest/tutorials/index.html) with PlatformIO.
+
+Follow This [Youtube Video](https://www.youtube.com/watch?v=JmvMvIphMnY) to learn about installation and Usage.
+
+<hr>
+
+# Board Specific docs
+
+## NodeMCU ESP8266 CH340
+
+- CH340 Driver [Installation Docs](https://learn.sparkfun.com/tutorials/how-to-install-ch340-drivers/all).
+
+## waveshare ESP32-S3-Pico
+
+- Boards specs and pinout - [Here](https://github.com/tirtharajsinha/IOT-and-Robotics/tree/main/boards/Espressif/ESP32%20S3/Waveshare%20ESP32-S3-Pico)
+
+- Read full Docs [here](https://www.waveshare.com/wiki/ESP32-S3-Pico).
+
+- This board use a diffrent version of micropython from waveshare, Read [docs how to install](https://www.waveshare.com/wiki/ESP32-S3-Pico#MicroPython)
+
+- Install the [ch343 driver](https://www.waveshare.com/wiki/ESP32-S3-Pico#CH343).
 
 <hr>
 
